@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+/* Biru utama: #04509f = blue-600 */
+  --color-blue-50: #f2f7ff;
+  --color-blue-100: #e1eeff;
+  --color-blue-200: #c4ddff;
+  --color-blue-300: #9ec7fe;
+  --color-blue-400: #71a7ee;
+  --color-blue-500: #2967b4;
+  --color-blue-600: #04509f;
+  --color-blue-700: #003c7c;
+  --color-blue-800: #002c5f;
+  --color-blue-900: #001d45;
+  --color-blue-950: #000e2a;
+
+  /* Oranye aksen: #ee8225 = orange-400, #e35720 = orange-500 */
+  --color-orange-50: #fff5ed;
+  --color-orange-100: #ffe9da;
+  --color-orange-200: #fed5b7;
+  --color-orange-300: #feb482;
+  --color-orange-400: #ee8225;
+  --color-orange-500: #e35720;
+  --color-orange-600: #cb420c;
+  --color-orange-700: #ad3106;
+  --color-orange-800: #8f270b;
+  --color-orange-900: #70210f;
+  --color-orange-950: #54170c;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+}
+
+/* Brief highlight animation for SO rows whose status changed during live polling */
+@keyframes so-status-flash {
+  0% {
+    background-color: rgba(4, 80, 159, 0.18);
+  }
+  70% {
+    background-color: rgba(4, 80, 159, 0.10);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.so-row-changed {
+  animation: so-status-flash 4s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .so-row-changed {
+    animation: none;
+  }
+}
